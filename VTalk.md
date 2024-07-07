@@ -22,7 +22,7 @@ A HyperTalk/Objective C crossover event.
 
 ### Arrays
 
-`type[size] <as | -> > variable`
+`type<size> <as | -> > variable`
 
 ## Basic Actions
 
@@ -42,22 +42,32 @@ A HyperTalk/Objective C crossover event.
 
 ### Function
 
-    function my_function with int argument_1, char[50] argument_2
+    function my_function with int as argument_1, char[50] as argument_2
         some_int as int
         put 55 into some_int
         put 55 -> some_int
         some_int <- argument_1 + argument_2
     end function
 
+    call my_function with argument_1 10, arugment_2 20
+    [my_function argument_1 10, argumnet_2 20]
+
 ### Class
 
     class MyClass
         some_int as int
         some_addr as unsigned long
-        some_string[50] as char
+        some_string<50> as char
+        
+        on constructor 
+            37 -> some_int
+        end constructor
 
-        function add_to_int 
+        function add_to_some_int with int as num_to_add
+            put some_int + num_to_add -> some_int
+        end function
     end class
 
-
-
+    myInstance as MyClass
+    
+    [myInstance add_to_some_int num_to_add 50]
